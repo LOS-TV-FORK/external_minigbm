@@ -78,6 +78,17 @@ uint32_t cros_gralloc_convert_format(int format)
 	case HAL_PIXEL_FORMAT_YCBCR_P010:
 		return DRM_FORMAT_P010;
 #endif
+	/*
+	 * Intel MFX codec allocates its decoded output as implementation specific
+	 * HAL formats (see i915_private_android_types.h): 0x100 = NV12 Y-tiled,
+	 * 0x110 = P010. The GBM backends do not support tiled planes, but media
+	 * buffers are created linear anyway (BO_USE_HW_VIDEO_DECODER), so map them
+	 * to their planar equivalents.
+	 */
+	case 0x100:
+		return DRM_FORMAT_NV12;
+	case 0x110:
+		return DRM_FORMAT_P010;
 	case HAL_PIXEL_FORMAT_DEPTH_16:
 		return DRM_FORMAT_DEPTH16;
 	case HAL_PIXEL_FORMAT_DEPTH_24:
