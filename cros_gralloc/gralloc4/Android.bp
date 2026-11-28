@@ -79,49 +79,55 @@ cc_defaults {
     srcs: [":minigbm_gralloc4_allocator_files"],
 }
 
-cc_binary {
-    name: "android.hardware.graphics.allocator@4.0-service.minigbm",
-    defaults: ["minigbm_gralloc4_allocator_defaults"],
-    shared_libs: ["libminigbm_gralloc"],
-    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm.rc"],
-}
-
-cc_binary {
-    name: "android.hardware.graphics.allocator@4.0-service.minigbm_msm",
-    defaults: ["minigbm_gralloc4_allocator_defaults"],
-    shared_libs: ["libminigbm_gralloc_msm"],
-    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_msm.rc"],
-}
-
-cc_binary {
-    name: "android.hardware.graphics.allocator@4.0-service.minigbm_nouveau",
-    defaults: ["minigbm_gralloc4_allocator_defaults"],
-    shared_libs: ["libminigbm_gralloc_nouveau"],
-    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_nouveau.rc"],
-}
-
-cc_binary {
-    name: "android.hardware.graphics.allocator@4.0-service.minigbm_arcvm",
-    defaults: ["minigbm_gralloc4_allocator_defaults"],
-    shared_libs: ["libminigbm_gralloc_arcvm"],
-    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_arcvm.rc"],
-}
-
-cc_binary {
-    name: "android.hardware.graphics.allocator@4.0-service.minigbm_intel",
-    defaults: ["minigbm_gralloc4_allocator_defaults"],
-    shared_libs: ["libminigbm_gralloc_intel"],
-    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_intel.rc"],
-    enabled: false,
-    arch: {
-        x86: {
-            enabled: true,
-        },
-        x86_64: {
-            enabled: true,
-        },
-    },
-}
+// LOS TV: unused allocator service variants are not built. Only
+// minigbm_gbm_mesa (gbm_mesa_driver/) serves IAllocator@4.0/default.
+// Shipping several providers for the same instance lets a wrong one
+// start on foreign GPUs, crash, and take SurfaceFlinger down with it
+// via onrestart. If some module really needs one of these, the build
+// will fail here naming it.
+//cc_binary {
+//    name: "android.hardware.graphics.allocator@4.0-service.minigbm",
+//    defaults: ["minigbm_gralloc4_allocator_defaults"],
+//    shared_libs: ["libminigbm_gralloc"],
+//    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm.rc"],
+//}
+//
+//cc_binary {
+//    name: "android.hardware.graphics.allocator@4.0-service.minigbm_msm",
+//    defaults: ["minigbm_gralloc4_allocator_defaults"],
+//    shared_libs: ["libminigbm_gralloc_msm"],
+//    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_msm.rc"],
+//}
+//
+//cc_binary {
+//    name: "android.hardware.graphics.allocator@4.0-service.minigbm_nouveau",
+//    defaults: ["minigbm_gralloc4_allocator_defaults"],
+//    shared_libs: ["libminigbm_gralloc_nouveau"],
+//    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_nouveau.rc"],
+//}
+//
+//cc_binary {
+//    name: "android.hardware.graphics.allocator@4.0-service.minigbm_arcvm",
+//    defaults: ["minigbm_gralloc4_allocator_defaults"],
+//    shared_libs: ["libminigbm_gralloc_arcvm"],
+//    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_arcvm.rc"],
+//}
+//
+//cc_binary {
+//    name: "android.hardware.graphics.allocator@4.0-service.minigbm_intel",
+//    defaults: ["minigbm_gralloc4_allocator_defaults"],
+//    shared_libs: ["libminigbm_gralloc_intel"],
+//    init_rc: ["android.hardware.graphics.allocator@4.0-service.minigbm_intel.rc"],
+//    enabled: false,
+//    arch: {
+//        x86: {
+//            enabled: true,
+//        },
+//        x86_64: {
+//            enabled: true,
+//        },
+//    },
+//}
 
 cc_library_shared {
     name: "android.hardware.graphics.mapper@4.0-impl.minigbm",

@@ -22,3 +22,4 @@ service vendor.graphics.allocator-4-0-intel /vendor/bin/hw/android.hardware.grap
     capabilities SYS_NICE
     onrestart restart surfaceflinger
     task_profiles ServiceCapacityLow
+    disabled
